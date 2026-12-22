@@ -1,0 +1,7 @@
+services:
+  ujian:
+    build: .
+    ports:
+      - "8016:8016"
+    volumes:
+      - ./data:/app/data

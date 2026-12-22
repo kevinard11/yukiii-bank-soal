@@ -1,0 +1,54 @@
+# Runtime data, accounts, answers and backups
+/data/
+*.db
+*.db-*
+*.sqlite*
+*.sql
+*.dump
+*.bak
+*.log
+admin.txt
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+secrets/
+credentials*.json
+service-account*.json
+id_rsa*
+id_ed25519*
+
+# Dependencies, builds and tests
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+
+# Local files and original documents
+.DS_Store
+.idea/
+.vscode/
+*.pdf
+*.zip
