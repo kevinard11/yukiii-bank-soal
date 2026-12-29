@@ -19,3 +19,13 @@ down:
 	docker compose down
 logs:
 	docker compose logs -f
+
+.PHONY: portal-build portal-test
+portal-build:
+	docker build -t yukiii-ujian:local .
+portal-test:
+	sh scripts/test-portal.sh
+
+.PHONY: portal-import-local
+portal-import-local:
+	$(PYTHON) scripts/import-local.py

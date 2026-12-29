@@ -1,4 +1,33 @@
-# Ruang Uji
+# Ujian Soal di KevInside
+
+Akses melalui **Dashboard → Fitur → Ujian Soal** setelah login. Jalankan `make dev` atau `make up` dari repo KevInside yang berada di sebelah repo ini. Gunakan satu mode saja. KevInside menjalankan layanan ini di Docker dan menyimpan kunci database lokal pada .ujian.key miliknya. Gunakan `make dev-stop` atau `make down` dari direktori yang sama.
+
+- `frontend/portal` berisi Beranda, Ujian, Bank soal, Peserta dan Hasil. Peserta hanya melihat Beranda, Ujian dan Hasil sendiri.
+- `backend/portal` menangani soal, penugasan, waktu, pengumpulan, dan nilai. Gateway KevInside memverifikasi sesi, role serta CSRF. Port 8016 dan header identitas internal tidak untuk akses publik.
+- `python -m portal.migrate` dijalankan otomatis oleh ujian-init. Tabel sumber di database kevinside dipertahankan sebagai arsip hanya-baca. Setelah pemindahan, cadangkan kevinside dan ujian_soal bersama. Bila pemeriksaan pasangan gagal, pulihkan dari satu set backup yang sesuai.
+- Dockerfile membangun UI dan FastAPI dengan user non-root. Bank CCNA, SQLite dan akun lokal tidak disertakan dalam image GHCR.
+
+## Membuat bank baru
+
+Admin dapat menulis soal langsung di **Bank soal → Buat soal**. Isi nama mata pelajaran dan kunci. Untuk impor, pilih folder berisi satu berkas JSON, misalnya linux.json. Diagram opsional diletakkan di images/ dalam folder tersebut. Contoh isi berkas untuk latihan Linux berikut memakai indeks jawaban mulai dari nol.
+
+```json
+[
+  {"id":"1","kind":"choice","active":true,"prompt":"Perintah untuk menampilkan direktori aktif?","items":["pwd","cd"],"key":[0],"images":[]},
+  {"id":"2","kind":"essay","active":true,"prompt":"Jelaskan fungsi direktori /etc.","images":[]}
+]
+```
+
+Nama file menjadi mata pelajaran bawaan. Gunakan nama berkas unik berupa huruf, angka, strip atau garis bawah. Selain CCNA, ID impor diberi awalan nama bank agar nomor yang sama bisa dipakai di bank lain. Impor ulang melewati ID lama. Gunakan editor untuk memperbaruinya.
+
+## Uji dan rilis
+
+Jalankan `make portal-test` di sini untuk membangun image dan menguji migrasi PostgreSQL dua kali di container sementara. Kemudian jalankan `TEST_UJIAN=1 sh scripts/test-security.sh` dari KevInside. Workflow push.yml menjalankan tes dan pemindaian sebelum publikasi GHCR pada main. Perintah deployment dijelaskan di codespace-infra/UJIAN.md.
+
+## Mode latihan SQLite lama
+
+Perintah di bawah ini hanya untuk latihan mandiri di direktori ujian-soal. Database SQLite terpisah dari ujian dalam KevInside. Hentikan mode ini dahulu jika akan memakai port 8016 untuk integrasi development.
+
 
 Aplikasi latihan lokal dengan Vue 3, TypeScript, Vite, FastAPI, dan SQLite. Gunakan satu proses API. Tidak memerlukan database eksternal atau akun KevInside.
 
@@ -25,3 +54,7 @@ Bank awal di backend/bank/ccna.json dibaca saat membuat database pertama. Untuk 
 
 Gunakan di localhost. Gambar diagram dilayani sebagai aset statis. Jangan mengekspos aplikasi langsung ke internet. Untuk penggunaan bersama, siapkan HTTPS, pembatasan login, pengelolaan akses aset, backup serta tinjauan hak penggunaan materi.
 # yukiii-bank-soal
+
+## Menyalin bank SQLite ke KevInside lokal
+
+Jika portal lokal masih kosong, jalankan `make dev` dari KevInside lalu `make portal-import-local` dari repo ujian-soal. Perintah membaca data/exam.db dan diagram lokal, lalu menyimpan bank dan pengaturan ujian dalam satu transaksi PostgreSQL. Perintah berhenti jika sudah ada soal atau ujian. Akun, sesi, penugasan, dan hasil SQLite tidak dipindahkan. Muat ulang dashboard admin dan periksa **Bank soal** serta **Ujian**. Berikan akses akun KevInside melalui **Peserta**.
