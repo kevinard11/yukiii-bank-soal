@@ -25,3 +25,7 @@ portal-build:
 	docker build -t yukiii-ujian:local .
 portal-test:
 	sh scripts/test-portal.sh
+
+.PHONY: portal-import-local
+portal-import-local:
+	$(PYTHON) scripts/import-local.py

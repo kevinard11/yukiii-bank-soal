@@ -54,3 +54,7 @@ Bank awal di backend/bank/ccna.json dibaca saat membuat database pertama. Untuk 
 
 Gunakan di localhost. Gambar diagram dilayani sebagai aset statis. Jangan mengekspos aplikasi langsung ke internet. Untuk penggunaan bersama, siapkan HTTPS, pembatasan login, pengelolaan akses aset, backup serta tinjauan hak penggunaan materi.
 # yukiii-bank-soal
+
+## Menyalin bank SQLite ke KevInside lokal
+
+Jika portal lokal masih kosong, jalankan `make dev` dari KevInside lalu `make portal-import-local` dari repo ujian-soal. Perintah membaca data/exam.db dan diagram lokal, lalu menyimpan bank dan pengaturan ujian dalam satu transaksi PostgreSQL. Perintah berhenti jika sudah ada soal atau ujian. Akun, sesi, penugasan, dan hasil SQLite tidak dipindahkan. Muat ulang dashboard admin dan periksa **Bank soal** serta **Ujian**. Berikan akses akun KevInside melalui **Peserta**.
